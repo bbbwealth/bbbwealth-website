@@ -254,3 +254,48 @@ body{margin:0;background:#fff}
 .mini-foot{background:var(--deep,#0F1E3D);color:#9AA6BD;font:13px/1.6 Inter,"PingFang SC",sans-serif;padding:22px 0 28px;border-top:1px solid rgb(255 255 255 / .1)}
 .mini-foot .w{width:min(1120px,calc(100% - 48px));margin:0 auto}
 @media(max-width:700px){.mini-foot{padding-bottom:110px}}
+
+/* hero photo background */
+.ap .hero.photo{background:linear-gradient(180deg,rgb(15 30 61 / .86),rgb(15 30 61 / .78) 55%,rgb(15 30 61 / .92)),url(hero.jpg) center/cover no-repeat;color:#fff}
+@media(max-width:700px){.ap .hero.photo{background-image:linear-gradient(180deg,rgb(15 30 61 / .88),rgb(15 30 61 / .82) 55%,rgb(15 30 61 / .94)),url(hero-m.jpg)}}
+.ap .hero.photo h1{color:#fff}
+.ap .hero.photo mark{color:var(--deep);background:var(--hi);padding:0 .12em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ap .hero.photo .sub{color:#DCE3EF}
+.ap .hero.photo .eyebrow{background:rgb(255 193 0 / .16);color:var(--hi);border:1px solid rgb(255 193 0 / .35)}
+.ap .hero.photo .pill{background:var(--hi);color:var(--deep);box-shadow:0 10px 30px rgb(255 193 0 / .3)}
+.ap .hero.photo .pill:hover{background:#fff}
+.ap .hero.photo .more{color:#fff}
+.ap .hero.photo .trust{color:#DCE3EF}
+.ap .hero.photo .trust circle{fill:var(--hi)}
+.ap .hero.photo .trust path{stroke:var(--deep)}
+.ap .hero.photo .scrollcue{color:#C9D2E2}
+.ap .hero.photo .scrollcue span{border-color:rgb(255 255 255 / .5)}
+.ap .hero.photo .scrollcue span::after{background:var(--hi)}
+.ap .credit{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgb(255 255 255 / .55)}
+
+/* floating bubble CTA */
+.ap .bubble{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(30px) scale(.8);pointer-events:none;transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.ap .bubble.show{opacity:1;transform:none;pointer-events:auto}
+.ap .b-main{display:flex;align-items:center;gap:12px;background:var(--hi);color:var(--deep);border-radius:980px;padding:10px 22px 10px 10px;box-shadow:0 14px 36px rgb(15 30 61 / .35);position:relative;animation:bPop 4.5s ease-in-out 2s infinite}
+.ap .b-main::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgb(255 193 0 / .6);animation:bRing 2.2s ease-out infinite}
+.ap .b-ico{width:46px;height:46px;border-radius:50%;background:var(--deep);color:var(--hi);display:grid;place-items:center;flex:none}
+.ap .b-ico svg{width:24px;height:24px}
+.ap .b-txt b{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.ap .b-txt small{display:block;font-size:12px;font-weight:600;opacity:.75;letter-spacing:.02em}
+.ap .b-tip{position:relative;background:#fff;color:var(--ink);font-size:14px;font-weight:700;padding:10px 16px;border-radius:16px;box-shadow:0 10px 30px rgb(15 30 61 / .22);margin-right:12px;transform-origin:bottom right;animation:bTip 6s ease-in-out 1.2s infinite}
+.ap .b-tip b{color:var(--loss)}
+.ap .b-tip::after{content:"";position:absolute;right:26px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.ap .b-x{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:.85}
+.ap .bubble .b-x{top:auto;bottom:52px;left:auto;right:-6px}
+.ap .bubble.mini .b-txt,.ap .bubble.mini .b-tip,.ap .bubble.mini .b-x{display:none}
+.ap .bubble.mini .b-main{padding:8px}
+@keyframes bPop{0%,82%,100%{transform:scale(1)}86%{transform:scale(1.12) rotate(-3deg)}90%{transform:scale(.96) rotate(2deg)}94%{transform:scale(1.05)}}
+@keyframes bRing{0%{box-shadow:0 0 0 0 rgb(255 193 0 / .55)}100%{box-shadow:0 0 0 18px rgb(255 193 0 / 0)}}
+@keyframes bTip{0%,8%{opacity:0;transform:scale(.6) translateY(8px)}14%,70%{opacity:1;transform:none}78%,100%{opacity:0;transform:scale(.8) translateY(6px)}}
+@media(max-width:700px){
+  .ap .mbar{display:none!important}
+  .ap .bubble{right:14px;bottom:16px}
+  .ap .b-txt b{font-size:15px}
+  .ap .b-ico{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){.ap .b-main,.ap .b-main::before,.ap .b-tip{animation:none}.ap .bubble{transition:none}}

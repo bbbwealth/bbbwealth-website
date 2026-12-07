@@ -96,3 +96,11 @@
   }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach((e) => io.observe(e));
 })();
+
+/* Floating bubble CTA: pops in after a moment, can be shrunk to an icon */
+(() => {
+  const b = document.getElementById('bubble');
+  if (!b) return;
+  setTimeout(() => b.classList.add('show'), 1200);
+  b.querySelector('.b-x').addEventListener('click', () => b.classList.add('mini'));
+})();
