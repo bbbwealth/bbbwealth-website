@@ -299,3 +299,9 @@ body{margin:0;background:#fff}
   .ap .b-ico{width:42px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){.ap .b-main,.ap .b-main::before,.ap .b-tip{animation:none}.ap .bubble{transition:none}}
+
+/* language switch in the page nav */
+.ap .lang{display:inline-flex;gap:2px;padding:3px;border-radius:980px;background:var(--grey)}
+.ap .lang a{padding:4px 10px;border-radius:980px;font-size:12px;font-weight:700;color:var(--mute);text-decoration:none}
+.ap .lang a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(15 30 61 / .12)}
+.ap .llinks .lang a{display:inline-block}

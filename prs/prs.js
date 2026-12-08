@@ -1,6 +1,19 @@
 /* PRS funnel page: calculator, growth chart, countdown, promo-code copy, scroll reveal. */
+/* Language: /prs/ is Chinese, /prs/en/ is English. Site links add ?lang=en|zh; follow that.
+   Stored preference is not used to redirect, so Chinese ad traffic always lands on the Chinese page. */
+(() => {
+  const en = document.documentElement.lang === 'en';
+  const want = new URLSearchParams(location.search).get('lang');
+  if (want === 'en' && !en) { location.replace('en/index.html' + location.hash); return; }
+  if (want === 'zh' && en) { location.replace('../index.html' + location.hash); return; }
+  document.querySelectorAll('.lang a[data-lang]').forEach((a) => a.addEventListener('click', () => {
+    try { localStorage.setItem('bbbwealth-language', a.dataset.lang); } catch (e) {}
+  }));
+})();
+
 (() => {
   const $ = (id) => document.getElementById(id);
+  const EN = document.documentElement.lang === 'en';
   const BANDS = [[0, 5000, 0], [5000, 20000, 1], [20000, 35000, 3], [35000, 50000, 6], [50000, 70000, 11],
     [70000, 100000, 19], [100000, 400000, 25], [400000, 600000, 26], [600000, 2000000, 28], [2000000, Infinity, 30]];
   const tax = (ci) => BANDS.reduce((t, [lo, hi, r]) => t + (Math.max(0, Math.min(ci, hi) - lo) * r) / 100, 0);
@@ -25,8 +38,8 @@
   document.querySelectorAll('.js-copy').forEach((b) => b.addEventListener('click', () => {
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText('WELCOME').then(() => {
-      b.textContent = '已复制';
-      setTimeout(() => { b.textContent = '复制'; }, 1800);
+      b.textContent = EN ? 'Copied' : '已复制';
+      setTimeout(() => { b.textContent = EN ? 'Copy' : '复制'; }, 1800);
     }).catch(() => {});
   }));
 
@@ -38,7 +51,7 @@
   function calc() {
     const income = Math.max(0, +ci.value || 0), yearly = +yr.value, a = +age.value, g = +rate.value / 100;
     [yr, age, rate].forEach(fill);
-    $('yv').textContent = fmt(yearly); $('agev').textContent = a + ' 岁'; $('rv').textContent = rate.value + '%';
+    $('yv').textContent = fmt(yearly); $('agev').textContent = EN ? String(a) : a + ' 岁'; $('rv').textContent = rate.value + '%';
     for (const b of seg.children) b.setAttribute('aria-pressed', String(+b.dataset.v === yearly));
     const save = tax(income) - tax(Math.max(0, income - Math.min(yearly, 3000)));
     const years = 55 - a;
@@ -47,12 +60,12 @@
     for (let y = 1; y <= years; y++) { v = (v + yearly) * (1 + g); c += yearly; series.push({ a: a + y, v, c }); }
     $('o-pay').hidden = !(save > 0); $('o-free').hidden = save > 0;
     $('o-save').textContent = fmt(save);
-    $('o-teh').textContent = '= ' + Math.floor(save / 2) + ' 杯 RM2 茶，白白送走';
+    $('o-teh').textContent = EN ? '= ' + Math.floor(save / 2) + ' cups of RM2 teh, given away' : '= ' + Math.floor(save / 2) + ' 杯 RM2 茶，白白送走';
     $('o-v').textContent = fmt(v); $('o-c').textContent = fmt(c); $('o-all').textContent = fmt(save * years);
     const w = $('o-warn');
     w.hidden = yearly <= 3000;
-    w.textContent = '一年存 ' + fmt(yearly) + '，超过 RM3,000 的部分不能扣税哦';
-    $('o-cta').textContent = save > 0 ? '注册，把 ' + fmt(save) + ' 留给自己' : '注册 FSMOne';
+    w.textContent = EN ? 'You put in ' + fmt(yearly) + ' a year. Anything above RM3,000 won\'t cut your tax.' : '一年存 ' + fmt(yearly) + '，超过 RM3,000 的部分不能扣税哦';
+    $('o-cta').textContent = save > 0 ? (EN ? 'Sign up and keep ' + fmt(save) : '注册，把 ' + fmt(save) + ' 留给自己') : (EN ? 'Sign up for FSMOne' : '注册 FSMOne');
     draw();
   }
 
@@ -72,7 +85,7 @@
     }
     const every = n > 24 ? 10 : n > 10 ? 5 : n > 4 ? 2 : 1;
     series.forEach((d, i) => {
-      if (i % every === 0 || i === n) g += `<text x="${x(i)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}">${d.a}${i === n ? ' 岁' : ''}</text>`;
+      if (i % every === 0 || i === n) g += `<text x="${x(i)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}">${d.a}${i === n ? (EN ? '' : ' 岁') : ''}</text>`;
     });
     const last = series[n];
     g += `<path d="${line('v')} L${x(n)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#prsgv)"/>`;
