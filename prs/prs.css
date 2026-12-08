@@ -319,3 +319,7 @@ body{margin:0;background:#fff}
 .ap .rec-note .fine{font-size:13px;margin-top:14px;opacity:.85}
 .ap .steps3 .step p a{color:var(--accent);font-weight:700}
 @media(max-width:760px){.ap .rec{grid-template-columns:1fr}}
+.ap .bento3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.ap .bento3.two{grid-template-columns:1fr}}
+.ap .rec-steps .ages{grid-column:2;margin-top:10px}
+.ap .grey .rec-steps .ages span{background:var(--soft)}
