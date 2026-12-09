@@ -15,7 +15,7 @@
     ['calculator/index.html','Calculators','计算器',/\/calculator\//],
     ['index.html#training','Training','企业培训'],
     ['index.html#team','Team','团队'],
-    ['resources/index.html','Free resources','免费资源',/\/resources\/|\/fd-november|\/taxrelief|\/cash-savings/]
+    ['resources/index.html','Free resources','免费资源',/\/resources\/|\/fd-|\/taxrelief|\/cash-savings/]
   ];
   let last=null;
   function build(){

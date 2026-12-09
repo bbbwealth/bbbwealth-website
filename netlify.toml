@@ -25,3 +25,10 @@
   to = "/calculator/critical-illness/"
   status = 301
   force = true
+
+# Monthly fixed deposit guide: last month's link forwards to the current one (query strings such as ?lang= are kept).
+[[redirects]]
+  from = "/fd-november-2026/*"
+  to = "/fd-december-2026/"
+  status = 301
+  force = true

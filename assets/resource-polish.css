@@ -244,7 +244,7 @@ body.bbb-resource-page.ux-calculator .ux-result-card{background:linear-gradient(
 }
 
 /* ==========================================================================
-   6. Page: fixed-deposit guide  (fd-november-2026, body.ux-fd)
+   6. Page: fixed-deposit guide  (fd-<month>-<year>, body.ux-fd)
    ========================================================================== */
 body.ux-fd>header>.hero,
 body.ux-fd>.strip,
