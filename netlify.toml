@@ -32,3 +32,7 @@
   to = "/fd-december-2026/"
   status = 301
   force = true
+
+# Daily ping (01:17 UTC, 9:17 am Malaysia) to the HLB referrals database so it is not paused for inactivity.
+[functions."keepalive"]
+  schedule = "17 1 * * *"
